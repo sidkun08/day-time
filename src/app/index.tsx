@@ -2,30 +2,26 @@ import { StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Clock } from '@/components/Clock';
-import { LazyButton } from '@/components/LazyButton';
-import ProdButton from '@/components/prodButton';
+import LoginButton from '@/components/loginButton';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { ScrollView } from 'react-native';
 
 export default function HomeScreen() {
   return (
     <ThemedView style={styles.container}>
+      <ScrollView>
       <SafeAreaView style={styles.safeArea}>
         <ThemedView style={styles.heroSection}>
           <ThemedText type="title" style={styles.title}>
             Lock in gng
           </ThemedText>
+          <LoginButton />
           <Clock />
-          <ThemedText type="title" style={styles.title}>
-            What type of Schedule would you Like?
-          </ThemedText>
-          <ThemedView style={styles.container}>
-            <ProdButton onContinue={(value) => console.log("Continued:", value)} />
-            <LazyButton onContinue={(value) => console.log("Continued:", value)} />
-          </ThemedView>
         </ThemedView>
       </SafeAreaView>
+      </ScrollView>
     </ThemedView>
   );
 }

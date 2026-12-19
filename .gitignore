@@ -31,7 +31,14 @@ yarn-error.*
 *.pem
 
 # local env files
+.env
 .env*.local
+
+# python / mongo local data
+.venv/
+__pycache__/
+*.pyc
+mongo-data/
 
 # typescript
 *.tsbuildinfo
